@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sphe (Hubby) 💌</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    /* Envelope */
+    .envelope {
+        width: 220px;
+        height: 150px;
+        background: white;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: #9d4edd;
+        transition: 0.4s ease;
+    }
+
+    .envelope:hover {
+        transform: scale(1.05);
+    }
+
+    /* Message Card */
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        max-width: 520px;
+        display: none;
+        position: relative;
+        z-index: 10;
+    }
+
+    h1 {
+        color: #9d4edd;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #444;
+        font-size: 15px;
+        line-height: 1.6;
+        white-space: pre-line;
+    }
+
+    .countdown {
+        margin: 20px 0;
+        font-size: 20px;
+        font-weight: bold;
+        color: #7b2cbf;
+    }
+
+    .belt {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .sparkle {
+        position: absolute;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Envelope Landing -->
+<div class="envelope" onclick="openLetter()">
+    💌 Open Letter
+</div>
+
+<!-- Message Card -->
+<div class="card" id="card">
+    <div class="belt">🎓🎓🎓</div>
+
+    <h1>Heyy Hubby 💛<br>Sphe</h1>
+
+    <p>
+This is your reminder to keep growing and keep becoming. 
+You have conquered so much already on your own and I know that there is more to come —
+but what's coming is much lighter and softer, so no need to conquer.
+All you need to do is shine. ✨
+
+I am proud of your journey of becoming and it is a blessing to be your personal cheerleader.
+This is a known fact for us both — you are meant for greater stages and audiences.
+Never dim your presence just to fit in.
+
+Be Bold.
+Be You.
+Be The Greatest — just like you were born to be.
+
+XOXO
+Wifey 💕
+    </p>
+
+    <div class="countdown" id="countdown">
+        🎓 Graduation loading...
+    </div>
+</div>
+
+<script>
+    function openLetter() {
+        document.querySelector(".envelope").style.display = "none";
+        document.getElementById("card").style.display = "block";
+    }
+
+    // 🎓 Graduation Date (placeholder May 31, 2026)
+    const graduationDate = new Date("May 31, 2026 00:00:00");
+
+    function updateCountdown() {
+        const now = new Date();
+
+        let months =
+            (graduationDate.getFullYear() - now.getFullYear()) * 12 +
+            (graduationDate.getMonth() - now.getMonth());
+
+        if (graduationDate.getDate() < now.getDate()) {
+            months--;
+        }
+
+        if (months <= 0) {
+            document.getElementById("countdown").innerHTML =
+                "🎉 SHE DID IT!!! FUTURE GRADUATE ACTIVATED 🎓✨";
+        } else {
+            document.getElementById("countdown").innerHTML =
+                "🎓 Graduation in: " + months + " month(s)";
+        }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Floating sparkles
+    setInterval(() => {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.innerHTML = "✨";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = "100vh";
+        sparkle.style.fontSize = (Math.random() * 15 + 15) + "px";
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+            sparkle.remove();
+        }, 6000);
+    }, 400);
+</script>
+
+</body>
+</html>
